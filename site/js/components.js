@@ -299,13 +299,14 @@ export function renderPaperLibrary(data, state, t) {
     return (b.lastActiveDate || '').localeCompare(a.lastActiveDate || '') || (b.totalNotes || 0) - (a.totalNotes || 0);
   });
 
-  const tabs = [
+  const tabDefs = [
     ['all', t.tabAll, counts.all],
-    ['reviewed', `📝 ${t.tabReviewed}`, counts.reviewed],
+    ...(counts.reviewed > 0 ? [['reviewed', `📝 ${t.tabReviewed}`, counts.reviewed]] : []),
     ['picks', `⭐ ${t.tabPicks}`, counts.picks],
     ['finished', t.tabFinished, counts.finished],
     ['reading', t.tabReading, counts.reading],
-  ]
+  ];
+  const tabs = tabDefs
     .map(
       ([id, label, count]) =>
         `<button type="button" class="tab-btn${state.libraryTab === id ? ' active' : ''}" data-tab="${id}">${label} <span class="tab-count">${count}</span></button>`

@@ -13,11 +13,10 @@ Zotero PDF 뷰어에서 형광펜을 긋고 메모를 남기는 습관을 **독�
 
 - **Privacy-First Sanitizer**: PDF 하이라이트 원문(`annotationText`), 말풍선 메모 본문(`annotationComment`), 일반 노트 내용은 수집 단계에서 **개수와 페이지 수만 센 뒤 즉시 폐기**합니다. 공개 JSON에 개인 메모는 단 한 글자도 저장되지 않습니다.
 - **`#private` 논문 마스킹/제외**: `#private` 태그가 붙은 논문은 잔디 활동량은 유지하면서 제목·링크·태그를 `"Private Paper"`로 숨기거나(`mask`), 아예 제외(`exclude`)할 수 있습니다.
-- **블로그 리뷰 글 선택적 연동**: 모든 읽은 논문을 블로그에 쓰지 않아도 자연스럽게 동작합니다. 리뷰 글이 있는 논문에는 `📝 리뷰 글 읽기` 버튼이 강조되고, 리뷰가 없는 논문은 원문(arXiv/DOI) 링크와 활동 뱃지가 깔끔하게 표시됩니다.
 - **Zero-Dependency & Zero-Cost**: Python 표준 라이브러리 + Zero-Build 정적 웹앱(HTML/CSS/ES Modules). Node.js 빌드 없이 GitHub Actions + GitHub Pages로 **완전 무료** 운영됩니다.
 - **실제 GitHub 코딩 잔디 보호**: 매일 자동 동기화 커밋은 `github-actions[bot]` 명의로 실행되므로 본인의 실제 코딩 잔디를 오염시키지 않습니다.
 - **임베드 & SVG 지원**: 포트폴리오 메인 페이지 삽입용 `?embed=true` 모드와 GitHub README용 `heatmap.svg`를 자동 생성합니다.
-- **다크/라이트 모드 · 4가지 팔레트 · 한/영(`KO`/`EN`) 전환** 기본 지원.
+- **다크/라이트 모드 · 4가지 팔레트** 기본 지원.
 
 ---
 
@@ -53,10 +52,8 @@ Zotero PDF 뷰어에서 형광펜을 긋고 메모를 남기는 습관을 **독�
     "name": "Your Name",
     "handle": "your-github-id",
     "bio": "Reading papers on ...",
-    "bioKo": "관심 연구 분야 논문을 꾸준히 읽고 기록합니다.",
     "avatarUrl": "https://github.com/your-github-id.png",
     "portfolioUrl": "https://your-github-id.github.io/",
-    "blogBaseUrl": "https://your-github-id.github.io/",
     "githubUrl": "https://github.com/your-github-id",
     "scholarUrl": ""
   },
@@ -77,7 +74,6 @@ Zotero PDF 뷰어에서 형광펜을 긋고 메모를 남기는 습관을 **독�
     "privateMode": "mask",
     "privateTitle": "Private Paper",
     "excludedCollections": [],
-    "blogExtraPrefixes": ["Blog:", "Review:", "Post:"],
     "countChildNotes": true
   },
   "grass": {
@@ -118,22 +114,6 @@ Zotero PDF 뷰어에서 형광펜을 긋고 메모를 남기는 습관을 **독�
 | `private` | 제목·저자·링크 숨김 (`"Private Paper"` 마스킹 또는 제외) |
 
 *(그 외 `VLA`, `Robotics`, `LLM` 같은 일반 태그는 자동으로 연구 분야 차트와 필터에 표시됩니다.)*
-
----
-
-## 내 블로그 리뷰 글 연결하기 (선택 기능)
-
-논문 리뷰 글을 쓴 경우, 아래 **3가지 방법 중 편한 것 하나**만 쓰면 자동으로 연결됩니다.
-
-1. **Zotero `Extra` 필드에 한 줄 추가 (가장 간편):**
-   ```text
-   Blog: https://your-github-id.github.io/blog/rt-2/
-   ```
-   *(제목도 같이 지정하려면 `Blog: RT-2 리뷰 | https://...`)*
-2. **Zotero 웹 링크 첨부 (Attach Link to URI):**
-   논문 우클릭 → *Add Attachment → Attach Link to URI*에 `config.json`의 `blogBaseUrl`로 시작하는 내 블로그 글 주소를 붙이면 자동 인식됩니다.
-3. **`data/reviews.json` 매핑 파일:**
-   Zotero Item Key, arXiv ID, 또는 DOI로 블로그 URL을 수동 매핑할 수 있습니다.
 
 ---
 
