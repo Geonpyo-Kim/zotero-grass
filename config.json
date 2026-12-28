@@ -1,0 +1,42 @@
+{
+  "profile": {
+    "name": "Geonpyo Kim",
+    "handle": "Geonpyo-Kim",
+    "bio": "Undergraduate researcher in Robot Learning & Physical AI at DGIST (CORE-AI Lab).",
+    "bioKo": "DGIST CORE-AI Lab 학부연구생 · Robot Learning & Physical AI 분야 논문을 꾸준히 읽고 기록합니다.",
+    "avatarUrl": "https://geonpyo-kim.github.io/assets/images/profile-main.jpg",
+    "portfolioUrl": "https://geonpyo-kim.github.io/",
+    "blogBaseUrl": "https://geonpyo-kim.github.io/",
+    "githubUrl": "https://github.com/Geonpyo-Kim",
+    "scholarUrl": ""
+  },
+  "site": {
+    "title": "Zotero Grass",
+    "subtitle": "Paper Reading Contribution Graph",
+    "defaultLang": "ko",
+    "defaultTheme": "system",
+    "accentPalette": "green"
+  },
+  "zotero": {
+    "timezone": "Asia/Seoul",
+    "tags": {
+      "reading": "reading",
+      "finished": "read",
+      "starred": "star",
+      "private": "private"
+    },
+    "privateMode": "mask",
+    "privateTitle": "Private Paper",
+    "excludedCollections": [],
+    "blogExtraPrefixes": ["Blog:", "Review:", "Post:"],
+    "countChildNotes": true
+  },
+  "grass": {
+    "minNotesForActive": 1,
+    "minHighlightsFallback": 0,
+    "noteWeight": 1,
+    "highlightWeight": 0,
+    "finishedBonus": 0,
+    "levelThresholds": [1, 2, 4, 7]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_comment": "Optional manual mapping from Zotero item key, arXiv ID, or DOI to your blog review URL. You can also just put 'Blog: https://...' in Zotero's Extra field or attach a Link to URI matching your blogBaseUrl.",
+  "byZoteroKey": {},
+  "byArxivId": {
+    "2307.15818": {
+      "url": "https://geonpyo-kim.github.io/blog/rt-2/",
+      "title": "[논문 리뷰] RT-2"
+    },
+    "2212.06817": {
+      "url": "https://geonpyo-kim.github.io/blog/rt-1/",
+      "title": "[논문 리뷰] RT-1"
+    },
+    "2010.11929": {
+      "url": "https://geonpyo-kim.github.io/blog/vision-transformer/",
+      "title": "[논문 리뷰] Vision Transformer"
+    },
+    "1706.03762": {
+      "url": "https://geonpyo-kim.github.io/blog/transformer-decoder/",
+      "title": "[논문 리뷰] Transformer: Decoder 위주 설명"
+    }
+  },
+  "byDoi": {}
+}

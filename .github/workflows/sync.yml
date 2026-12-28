@@ -1,0 +1,76 @@
+name: Sync Zotero Grass
+
+on:
+  schedule:
+    # Runs daily at 23:55 KST (14:55 UTC)
+    - cron: '55 14 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'config.json'
+      - 'data/reviews.json'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: zotero-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync Zotero annotations (privacy-sanitized)
+        env:
+          ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
+          ZOTERO_USER_ID: ${{ secrets.ZOTERO_USER_ID }}
+          ZOTERO_LIBRARY_TYPE: ${{ vars.ZOTERO_LIBRARY_TYPE || 'users' }}
+        run: |
+          if [ -z "$ZOTERO_API_KEY" ] || [ -z "$ZOTERO_USER_ID" ]; then
+            echo "::notice::ZOTERO_API_KEY or ZOTERO_USER_ID is not set yet. Keeping sample demo data."
+            exit 0
+          fi
+          python scripts/sync_zotero.py \
+            --config config.json \
+            --reviews data/reviews.json \
+            --output site/data/reading-data.json \
+            --svg site/heatmap.svg
+
+      - name: Commit updated public data (as bot — keeps your coding grass untouched)
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/reading-data.json site/heatmap.svg data/.edit-history.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(zotero): update reading grass data"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: sync
+    if: always() && needs.sync.result == 'success'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
