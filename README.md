@@ -31,8 +31,9 @@ Zotero PDF 뷰어에서 형광펜을 긋고 메모를 남기는 습관을 **독�
 ### 2. Zotero 동기화 & 읽기 전용 API 키 발급
 1. Zotero 앱 → **설정(Settings) → 동기화(Sync)**에서 **데이터 동기화(Data Sync)**를 켭니다.
    > 💡 PDF 파일 자체 동기화(300MB 무료 제한)를 켜지 않아도, **논문 메타데이터·태그·PDF 형광펜·메모 동기화는 무료·무제한**입니다.
-2. [zotero.org/settings/keys](https://www.zotero.org/settings/keys)에서:
-   - 페이지 상단의 **Your userID for use in API calls** (숫자)를 복사합니다.
+2. [zotero.org/user/login](https://www.zotero.org/user/login)에서 먼저 로그인한 뒤, 우측 상단 프로필 → **Settings → Security → Applications** (`https://www.zotero.org/settings/security`)로 이동합니다.
+   > ⚠️ 로그인하지 않은 상태로 `/settings/keys`에 바로 들어가면 `Access Denied`가 뜰 수 있습니다. 반드시 먼저 로그인한 뒤 이동하세요.
+   - 페이지의 **Your userID for use in API calls** (숫자)를 복사합니다.
    - **Create new private key** 클릭 → **Allow library access (읽기 전용)**만 체크하고 쓰기 권한은 모두 해제한 뒤 키를 발급합니다.
 
 ### 3. GitHub Secrets 등록
@@ -61,7 +62,7 @@ Zotero PDF 뷰어에서 형광펜을 긋고 메모를 남기는 습관을 **독�
   },
   "site": {
     "title": "Zotero Grass",
-    "defaultLang": "ko",
+    "defaultLang": "en",
     "defaultTheme": "system",
     "accentPalette": "green"
   },
@@ -143,7 +144,7 @@ Zotero PDF 뷰어에서 형광펜을 긋고 메모를 남기는 습관을 **독�
 
 ```html
 <iframe
-  src="https://geonpyo-kim.github.io/zotero-grass/?embed=true&theme=light&lang=ko"
+  src="https://geonpyo-kim.github.io/zotero-grass/?embed=true&theme=light"
   width="100%"
   height="460"
   style="border: 0; border-radius: 12px;"

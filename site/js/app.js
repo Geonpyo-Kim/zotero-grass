@@ -20,7 +20,7 @@ const params = new URLSearchParams(window.location.search);
 const state = {
   data: null,
   isEmbed: params.get('embed') === 'true' || params.get('embed') === '1',
-  lang: params.get('lang') || localStorage.getItem('zg-lang') || 'ko',
+  lang: params.get('lang') || 'en',
   theme: params.get('theme') || localStorage.getItem('zg-theme') || 'system',
   palette: params.get('palette') || localStorage.getItem('zg-palette') || 'green',
   yearMode: 'rolling',
@@ -64,7 +64,7 @@ function render() {
   if (!root || !state.data) return;
 
   const data = state.data;
-  const t = messages[state.lang] || messages.ko;
+  const t = messages[state.lang] || messages.en;
   const refDateIso = (data.updatedAt || new Date().toISOString()).slice(0, 10);
 
   const grid = buildHeatmapGrid(
@@ -227,7 +227,7 @@ function setupDelegatedHandlers() {
     const cell = e.target.closest('.day-cell[data-date]');
     if (!cell || !tooltip) return;
 
-    const t = messages[state.lang] || messages.ko;
+    const t = messages[state.lang] || messages.en;
     const iso = cell.getAttribute('data-date');
     const notes = Number(cell.getAttribute('data-notes') || 0);
     const hl = Number(cell.getAttribute('data-highlights') || 0);
@@ -285,7 +285,7 @@ async function init() {
     state.data = data;
 
     // Apply defaults from data.site when user hasn't manually overridden them
-    if (!params.get('lang') && !localStorage.getItem('zg-lang') && data.site?.defaultLang) {
+    if (!params.get('lang') && data.site?.defaultLang) {
       state.lang = data.site.defaultLang;
     }
     if (!params.get('theme') && !localStorage.getItem('zg-theme') && data.site?.defaultTheme) {
@@ -308,7 +308,7 @@ async function init() {
     render();
   } catch (err) {
     const root = document.getElementById('app');
-    const t = messages[state.lang] || messages.ko;
+    const t = messages[state.lang] || messages.en;
     if (root) {
       root.innerHTML = `<div class="card" style="padding:28px; text-align:center;">
         <p style="margin:0 0 8px; font-weight:600;">${escapeHtml(t.errorLoad)}</p>

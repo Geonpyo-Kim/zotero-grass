@@ -5,7 +5,7 @@ export function renderHeader(data, state, t) {
   const profile = data.profile || {};
   const name = profile.name || 'Zotero Grass';
   const handle = profile.handle ? `@${profile.handle}` : '';
-  const bio = state.lang === 'ko' ? profile.bioKo || profile.bio || '' : profile.bio || profile.bioKo || '';
+  const bio = profile.bio || '';
   const initials = name
     .split(/\s+/)
     .map((s) => s[0])
@@ -61,9 +61,6 @@ export function renderHeader(data, state, t) {
 
       <div class="header-controls">
         <div class="palette-dots" role="group" aria-label="Grass color palette">${palettes}</div>
-        <button type="button" class="ctrl-btn" data-toggle-lang aria-label="Switch language">
-          ${state.lang === 'ko' ? 'EN' : '한국어'}
-        </button>
         <button type="button" class="ctrl-btn" data-toggle-theme aria-label="Toggle dark mode">
           ${state.theme === 'dark' ? icons.sun(14) : icons.moon(14)}
         </button>

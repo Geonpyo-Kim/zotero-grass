@@ -3,7 +3,6 @@
     "name": "Geonpyo Kim",
     "handle": "Geonpyo-Kim",
     "bio": "Undergraduate researcher in Robot Learning & Physical AI at DGIST (CORE-AI Lab).",
-    "bioKo": "DGIST CORE-AI Lab 학부연구생 · Robot Learning & Physical AI 분야 논문을 꾸준히 읽고 기록합니다.",
     "avatarUrl": "https://geonpyo-kim.github.io/assets/images/profile-main.jpg",
     "portfolioUrl": "https://geonpyo-kim.github.io/",
     "blogBaseUrl": "https://geonpyo-kim.github.io/",
@@ -13,7 +12,7 @@
   "site": {
     "title": "Zotero Grass",
     "subtitle": "Paper Reading Contribution Graph",
-    "defaultLang": "ko",
+    "defaultLang": "en",
     "defaultTheme": "system",
     "accentPalette": "green"
   },

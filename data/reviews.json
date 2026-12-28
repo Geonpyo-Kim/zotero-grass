@@ -4,19 +4,19 @@
   "byArxivId": {
     "2307.15818": {
       "url": "https://geonpyo-kim.github.io/blog/rt-2/",
-      "title": "[논문 리뷰] RT-2"
+      "title": "Paper Review: RT-2"
     },
     "2212.06817": {
       "url": "https://geonpyo-kim.github.io/blog/rt-1/",
-      "title": "[논문 리뷰] RT-1"
+      "title": "Paper Review: RT-1"
     },
     "2010.11929": {
       "url": "https://geonpyo-kim.github.io/blog/vision-transformer/",
-      "title": "[논문 리뷰] Vision Transformer"
+      "title": "Paper Review: Vision Transformer (ViT)"
     },
     "1706.03762": {
       "url": "https://geonpyo-kim.github.io/blog/transformer-decoder/",
-      "title": "[논문 리뷰] Transformer: Decoder 위주 설명"
+      "title": "Paper Review: Transformer Decoder"
     }
   },
   "byDoi": {}
