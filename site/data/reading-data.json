@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T05:59:04+09:00",
+  "updatedAt": "2027-01-01T06:09:06+09:00",
   "timezone": "Asia/Seoul",
   "profile": {
     "name": "Geonpyo Kim",
@@ -35,7 +35,7 @@
     "currentStreak": 0,
     "longestStreak": 2,
     "activeDaysTotal": 2,
-    "activeDaysThisYear": 2,
+    "activeDaysThisYear": 0,
     "totalPapersTouched": 1,
     "totalPapersFinished": 0,
     "totalPapersReviewed": 0,
